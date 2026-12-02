@@ -1,0 +1,140 @@
+.contacto {
+  background: var(--rv-morado-oscuro);
+  padding: 165px 0 50px;
+}
+
+.grilla {
+  max-width: 1560px;
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(0, 696px);
+  justify-content: space-between;
+  gap: 40px 60px;
+  padding-left: 108px;
+  padding-right: 168px;
+}
+
+.texto {
+  max-width: 700px;
+  margin-top: 36px;
+  padding-left: 37px;
+  font-size: 22px;
+  line-height: 25px;
+}
+
+.texto + .texto {
+  margin-top: 22px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.etiqueta {
+  font-size: 22px;
+  line-height: 25px;
+}
+
+.etiqueta small {
+  font-size: 14px;
+  font-weight: 200;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--rv-morado-medio);
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  padding: 6px 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.campo input {
+  height: 38px;
+}
+
+.campo textarea {
+  min-height: 151px;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: var(--rv-morado);
+}
+
+.campo [aria-invalid="true"] {
+  border-color: #ff7a9a;
+}
+
+.error {
+  font-size: 14px;
+  color: #ffb3c4;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.aviso {
+  font-size: 15px;
+  color: var(--rv-menta);
+}
+
+.avisoError {
+  color: #ffb3c4;
+}
+
+@media (max-width: 1300px) {
+  .grilla {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contacto {
+    padding: 72px 0 32px;
+  }
+
+  .grilla {
+    grid-template-columns: 1fr;
+  }
+
+  .texto {
+    padding-left: 0;
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  .fila {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .etiqueta {
+    font-size: 18px;
+  }
+}

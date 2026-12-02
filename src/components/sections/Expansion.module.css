@@ -1,0 +1,189 @@
+.expansion {
+  position: relative;
+  background: var(--rv-morado-medio);
+  box-shadow: var(--rv-sombra);
+  padding: 75px 0 60px;
+  margin-top: 60px;
+  overflow: visible;
+  z-index: 1;
+}
+
+.estrellaIzq {
+  position: absolute;
+  left: 0;
+  top: -125px;
+  width: 156px;
+  pointer-events: none;
+}
+
+.estrellaDer {
+  position: absolute;
+  right: 0;
+  bottom: -213px;
+  width: 221px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.grilla {
+  position: relative;
+  max-width: 1600px;
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding-left: 100px;
+}
+
+.izquierda {
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  width: 221px;
+  height: auto;
+}
+
+.presentes {
+  display: grid;
+  grid-template-columns: 230px 5px 227px;
+  gap: 24px;
+  align-items: start;
+  margin: 50px 0 26px;
+}
+
+.subtitulo {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 42px;
+}
+
+.texto {
+  font-size: 24px;
+  line-height: 25px;
+  font-weight: 400;
+}
+
+.textoDer {
+  padding-top: 6px;
+}
+
+.separador {
+  width: 5px;
+  height: 142px;
+  margin-top: 10px;
+  background: linear-gradient(180deg, #bd68f7 0%, #5ae0bd 100%);
+}
+
+.cintaSeParte {
+  margin-left: -14px;
+}
+
+.textoLigero {
+  max-width: 463px;
+  margin: 12px 0 0;
+  font-size: 20px;
+  line-height: 22px;
+  font-weight: 300;
+}
+
+.botones {
+  display: flex;
+  gap: 48px;
+  margin-top: 0;
+  flex-wrap: wrap;
+}
+
+.derecha {
+  position: relative;
+}
+
+.cintaExpansion {
+  position: absolute;
+  right: 0;
+  top: 150px;
+  z-index: 1;
+  min-width: 458px;
+  text-align: right;
+}
+
+.mapa {
+  width: 100%;
+  max-width: 1011px;
+  height: auto;
+  margin-left: auto;
+}
+
+@media (max-width: 1300px) {
+  .grilla {
+    padding-left: 24px;
+  }
+  .presentes {
+    grid-template-columns: 1fr 5px 1fr;
+  }
+  .cintaExpansion {
+    min-width: 0;
+    top: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .expansion {
+    padding: 56px 0;
+    margin-top: 0;
+    overflow: hidden;
+  }
+
+  .grilla {
+    grid-template-columns: 1fr;
+    padding-left: 24px;
+  }
+
+  .derecha {
+    order: -1;
+    padding-top: 70px;
+  }
+
+  .cintaExpansion {
+    top: 0;
+    right: 50%;
+    transform: translateX(50%) rotate(3.59deg);
+  }
+
+  .presentes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .separador {
+    width: 120px;
+    height: 5px;
+    margin: 6px 0;
+    background: var(--rv-degradado);
+  }
+
+  .subtitulo {
+    font-size: 24px;
+  }
+
+  .texto {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .textoLigero {
+    font-size: 17px;
+  }
+
+  .botones {
+    gap: 20px;
+    margin-top: 16px;
+  }
+
+  .estrellaIzq,
+  .estrellaDer {
+    display: none;
+  }
+}

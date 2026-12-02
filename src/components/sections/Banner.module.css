@@ -1,0 +1,186 @@
+.banner {
+  position: relative;
+  height: 716px;
+  max-height: calc(100vh - var(--rv-alto-barra) + 40px);
+  min-height: 520px;
+  overflow: hidden;
+  background: #bb66f6;
+  box-shadow: var(--rv-sombra);
+  z-index: 2;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.activo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.contenido {
+  position: relative;
+  height: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.titulo {
+  max-width: 340px;
+  font-size: 48px;
+  line-height: 50px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.texto {
+  max-width: 334px;
+  margin: 8px 0 28px;
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 500;
+}
+
+.activo .titulo,
+.activo .texto {
+  animation: entrar 0.8s ease both;
+}
+
+.activo .texto {
+  animation-delay: 0.1s;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.flecha svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.izquierda {
+  left: 40px;
+}
+
+.derecha {
+  right: 40px;
+}
+
+.izquierda:hover svg {
+  transform: translateX(-4px);
+}
+
+.derecha:hover svg {
+  transform: translateX(4px);
+}
+
+.puntos {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 9px;
+  z-index: 3;
+}
+
+.punto {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.puntoActivo {
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  .banner {
+    height: 620px;
+    max-height: none;
+  }
+
+  .imagen {
+    object-position: 72% center;
+  }
+
+  .slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(187, 102, 246, 0.92) 0%, rgba(187, 102, 246, 0.55) 70%, rgba(187, 102, 246, 0.2) 100%);
+  }
+
+  .contenido {
+    z-index: 1;
+    padding: 0 56px;
+  }
+
+  .titulo {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .texto {
+    font-size: 17px;
+    line-height: 23px;
+  }
+
+  .izquierda {
+    left: 4px;
+  }
+
+  .derecha {
+    right: 4px;
+  }
+}

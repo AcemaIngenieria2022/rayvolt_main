@@ -1,0 +1,161 @@
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--rv-alto-barra);
+  background: var(--rv-morado-oscuro);
+  box-shadow: 0 8px 10px rgba(0, 0, 0, 0.25);
+}
+
+.interior {
+  height: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.logo img {
+  width: 156px;
+  height: auto;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.menu a {
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  transition: color 0.2s ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  color: var(--rv-menta);
+}
+
+.login {
+  display: inline-block;
+  background: var(--rv-morado);
+  border-radius: 10px;
+  padding: 8px 24px;
+}
+
+.menu a.login:hover {
+  color: #fff;
+  filter: brightness(1.1);
+}
+
+.hamburguesa {
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.lineas,
+.lineas::before,
+.lineas::after,
+.lineasAbiertas,
+.lineasAbiertas::before,
+.lineasAbiertas::after {
+  position: absolute;
+  left: 8px;
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 0.25s ease, background 0.25s ease;
+  content: "";
+}
+
+.lineas,
+.lineasAbiertas {
+  top: 50%;
+  margin-top: -1.5px;
+}
+
+.lineas::before,
+.lineasAbiertas::before {
+  left: 0;
+  top: -9px;
+}
+
+.lineas::after,
+.lineasAbiertas::after {
+  left: 0;
+  top: 9px;
+}
+
+.lineasAbiertas {
+  background: transparent;
+}
+
+.lineasAbiertas::before {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.lineasAbiertas::after {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+@media (max-width: 1100px) {
+  .menu ul {
+    gap: 28px;
+  }
+  .menu a {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .logo img {
+    width: 120px;
+  }
+
+  .hamburguesa {
+    display: block;
+  }
+
+  .menu {
+    position: absolute;
+    top: var(--rv-alto-barra);
+    left: 0;
+    right: 0;
+    background: var(--rv-morado-oscuro);
+    box-shadow: 0 12px 14px rgba(0, 0, 0, 0.3);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .menuAbierto {
+    max-height: 420px;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 24px 20px;
+  }
+
+  .menu li a {
+    display: block;
+    padding: 14px 0;
+    white-space: normal;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
