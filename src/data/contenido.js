@@ -59,10 +59,11 @@ export const appSeccion = {
   // Orden de izquierda a derecha, como en el diseño.
   // La captura de la pantalla de inicio de sesión (la primera del Figma) está pendiente de exportar.
   capturas: [
-    { src: "/imagenes/figma/app-1.png", alt: "Pantalla de bienvenida de la app Ray Volt" },
-    { src: "/imagenes/figma/app-3.png", alt: "Listado de estaciones de carga cercanas" },
-    { src: "/imagenes/figma/app-4.png", alt: "Método de pago registrado" },
-    { src: "/imagenes/figma/app-5.png", alt: "Método de pago rechazado" },
+    // alto: true = arranca arriba y baja; false = arranca abajo y sube (animación del Figma).
+    { src: "/imagenes/figma/app-1.png", alt: "Pantalla de bienvenida de la app Ray Volt", alto: true },
+    { src: "/imagenes/figma/app-3.png", alt: "Listado de estaciones de carga cercanas", alto: false },
+    { src: "/imagenes/figma/app-4.png", alt: "Método de pago registrado", alto: true },
+    { src: "/imagenes/figma/app-5.png", alt: "Método de pago rechazado", alto: false },
   ],
 };
 

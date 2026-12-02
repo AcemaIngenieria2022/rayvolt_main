@@ -1,6 +1,6 @@
 .app {
   position: relative;
-  padding: 85px 0 110px;
+  padding: 85px 0 190px;
   background: var(--rv-morado-oscuro);
   box-shadow: var(--rv-sombra);
   overflow: hidden;
@@ -52,7 +52,6 @@
 .celulares li {
   flex: 0 1 341px;
   margin: 0 -24px;
-  animation: flotar 6s ease-in-out var(--retraso, 0s) infinite;
 }
 
 .celulares img {
@@ -61,24 +60,32 @@
   filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
 }
 
+/*
+  Animación del Figma (6 s, ida y vuelta): los celulares de arriba bajan 80px
+  y los de abajo suben 83px, intercambiando posición. Pausa 1 s, se mueven 1 s,
+  pausa 2 s, regresan en 1 s, pausa 1 s.
+*/
 .alto {
-  margin-top: 0;
   z-index: 2;
+  animation: bajar 6s linear infinite alternate;
 }
 
 .bajo {
   padding-top: 83px;
   z-index: 1;
+  animation: subir 6s linear infinite alternate;
 }
 
-@keyframes flotar {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+@keyframes bajar {
+  0%, 16.67% { transform: translateY(0); }
+  33.34%, 66.67% { transform: translateY(80px); }
+  83.33%, 100% { transform: translateY(0); }
+}
+
+@keyframes subir {
+  0%, 16.67% { transform: translateY(0); }
+  33.33%, 66.67% { transform: translateY(-83px); }
+  83.33%, 100% { transform: translateY(0); }
 }
 
 @media (max-width: 900px) {

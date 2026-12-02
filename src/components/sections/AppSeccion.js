@@ -13,8 +13,8 @@ export default function AppSeccion() {
       </div>
 
       <ul className={styles.celulares}>
-        {appSeccion.capturas.map((c, i) => (
-          <li key={c.src} className={i % 2 === 0 ? styles.bajo : styles.alto} style={{ "--retraso": `${i * 0.6}s` }}>
+        {appSeccion.capturas.map((c) => (
+          <li key={c.src} className={c.alto ? styles.alto : styles.bajo}>
             <img src={c.src} alt={c.alt} width={341} height={588} loading="lazy" />
           </li>
         ))}
