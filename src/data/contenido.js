@@ -57,9 +57,9 @@ export const servicios = [
 export const appSeccion = {
   titulo: "Nueva Ray Volt App, recargada para una nueva experiencia",
   // Orden de izquierda a derecha, como en el diseño.
-  // La captura de la pantalla de inicio de sesión (la primera del Figma) está pendiente de exportar.
   capturas: [
     // alto: true = arranca arriba y baja; false = arranca abajo y sube (animación del Figma).
+    { src: "/imagenes/figma/app-2.png", alt: "Inicio de sesión en la app Ray Volt", alto: false },
     { src: "/imagenes/figma/app-1.png", alt: "Pantalla de bienvenida de la app Ray Volt", alto: true },
     { src: "/imagenes/figma/app-3.png", alt: "Listado de estaciones de carga cercanas", alto: false },
     { src: "/imagenes/figma/app-4.png", alt: "Método de pago registrado", alto: true },
