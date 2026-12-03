@@ -99,8 +99,17 @@
 }
 
 .aviso {
-  font-size: 15px;
+  max-width: 420px;
+  font-size: 16px;
   color: var(--rv-menta);
+}
+
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
 .avisoError {

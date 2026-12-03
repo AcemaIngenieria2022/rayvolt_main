@@ -4,25 +4,16 @@ import { useState } from "react";
 import { contacto } from "@/data/contenido";
 import BotonCinta from "@/components/shared/BotonCinta";
 import TituloCinta from "@/components/shared/TituloCinta";
+import { validarContacto, LIMITES } from "@/lib/validarContacto";
 import styles from "./Contacto.module.css";
 
-const VACIO = { nombre: "", apellido: "", correo: "", mensaje: "" };
-const CORREO_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function validar(datos) {
-  const errores = {};
-  if (!datos.nombre.trim()) errores.nombre = "Escribe tu nombre.";
-  if (!datos.apellido.trim()) errores.apellido = "Escribe tu apellido.";
-  if (!datos.correo.trim()) errores.correo = "Escribe tu correo electrónico.";
-  else if (!CORREO_RE.test(datos.correo.trim())) errores.correo = "El correo no es válido.";
-  if (!datos.mensaje.trim()) errores.mensaje = "Escribe tu mensaje.";
-  return errores;
-}
+const VACIO = { nombre: "", apellido: "", correo: "", mensaje: "", sitio: "" };
 
 export default function Contacto() {
   const [datos, setDatos] = useState(VACIO);
   const [errores, setErrores] = useState({});
-  const [estado, setEstado] = useState(null); // null | "ok" | "error"
+  const [enviando, setEnviando] = useState(false);
+  const [aviso, setAviso] = useState(null); // { tipo: "ok" | "error", texto }
 
   const cambiar = (e) => {
     const { name, value } = e.target;
@@ -30,17 +21,36 @@ export default function Contacto() {
     if (errores[name]) setErrores((er) => ({ ...er, [name]: undefined }));
   };
 
-  const enviar = (e) => {
+  const enviar = async (e) => {
     e.preventDefault();
-    const encontrados = validar(datos);
+    const { errores: encontrados } = validarContacto(datos);
     setErrores(encontrados);
     if (Object.keys(encontrados).length) {
-      setEstado("error");
+      setAviso({ tipo: "error", texto: "Revisa los campos marcados." });
       return;
     }
-    // Paso 2 del plan: aquí se conectará fetch('/api/contact') para enviar el correo.
-    setEstado("ok");
-    setDatos(VACIO);
+
+    setEnviando(true);
+    setAviso(null);
+    try {
+      const respuesta = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos),
+      });
+      const resultado = await respuesta.json().catch(() => ({}));
+      if (respuesta.ok && resultado.ok) {
+        setAviso({ tipo: "ok", texto: resultado.mensaje || "¡Gracias! Recibimos tu mensaje." });
+        setDatos(VACIO);
+      } else {
+        if (resultado.errores) setErrores(resultado.errores);
+        setAviso({ tipo: "error", texto: resultado.mensaje || "No pudimos enviar tu mensaje. Intenta de nuevo." });
+      }
+    } catch {
+      setAviso({ tipo: "error", texto: "No hay conexión. Revisa tu internet e intenta de nuevo." });
+    } finally {
+      setEnviando(false);
+    }
   };
 
   const campo = (name, label, props = {}) => (
@@ -49,9 +59,9 @@ export default function Contacto() {
         {label} <small>(Obligatorio)</small>
       </span>
       {props.multilinea ? (
-        <textarea name={name} value={datos[name]} onChange={cambiar} rows={5} aria-invalid={!!errores[name]} />
+        <textarea name={name} value={datos[name]} onChange={cambiar} rows={5} maxLength={LIMITES[name]} aria-invalid={!!errores[name]} />
       ) : (
-        <input name={name} value={datos[name]} onChange={cambiar} type={props.type || "text"} autoComplete={props.autoComplete} aria-invalid={!!errores[name]} />
+        <input name={name} value={datos[name]} onChange={cambiar} maxLength={LIMITES[name]} type={props.type || "text"} autoComplete={props.autoComplete} aria-invalid={!!errores[name]} />
       )}
       {errores[name] && <span className={styles.error}>{errores[name]}</span>}
     </label>
@@ -74,16 +84,28 @@ export default function Contacto() {
           {campo("correo", "Correo electrónico", { type: "email", autoComplete: "email" })}
           {campo("mensaje", "Mensaje", { multilinea: true })}
 
+          {/* Campo trampa anti-spam: oculto para las personas */}
+          <input
+            type="text"
+            name="sitio"
+            value={datos.sitio}
+            onChange={cambiar}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className={styles.trampa}
+          />
+
           <div className={styles.acciones}>
-            <BotonCinta type="submit">Enviar</BotonCinta>
-            {estado === "ok" && (
-              <p className={styles.aviso} role="status">
-                Mensaje listo. (El envío por correo se conecta en el siguiente paso.)
-              </p>
-            )}
-            {estado === "error" && (
-              <p className={`${styles.aviso} ${styles.avisoError}`} role="alert">
-                Revisa los campos marcados.
+            <BotonCinta type="submit" disabled={enviando}>
+              {enviando ? "Enviando…" : "Enviar"}
+            </BotonCinta>
+            {aviso && (
+              <p
+                className={`${styles.aviso} ${aviso.tipo === "error" ? styles.avisoError : ""}`}
+                role={aviso.tipo === "error" ? "alert" : "status"}
+              >
+                {aviso.texto}
               </p>
             )}
           </div>
