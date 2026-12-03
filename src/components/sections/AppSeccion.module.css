@@ -52,6 +52,11 @@
 .celulares li {
   flex: 0 1 341px;
   margin: 0 -24px;
+  /* Capa propia en la GPU: la imagen y su sombra se pintan una sola vez
+     y solo se desplazan, así el movimiento no tiembla. */
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
 }
 
 .celulares img {
@@ -77,15 +82,15 @@
 }
 
 @keyframes bajar {
-  0%, 12% { transform: translateY(0); }
-  37%, 62% { transform: translateY(80px); }
-  87%, 100% { transform: translateY(0); }
+  0%, 12% { transform: translate3d(0, 0, 0); }
+  37%, 62% { transform: translate3d(0, 80px, 0); }
+  87%, 100% { transform: translate3d(0, 0, 0); }
 }
 
 @keyframes subir {
-  0%, 12% { transform: translateY(0); }
-  37%, 62% { transform: translateY(-83px); }
-  87%, 100% { transform: translateY(0); }
+  0%, 12% { transform: translate3d(0, 0, 0); }
+  37%, 62% { transform: translate3d(0, -83px, 0); }
+  87%, 100% { transform: translate3d(0, 0, 0); }
 }
 
 @media (max-width: 900px) {
@@ -120,5 +125,12 @@
 
   .bajo {
     padding-top: 0;
+  }
+}
+
+/* Si el sistema pide reducir movimiento, los celulares quedan quietos. */
+@media (prefers-reduced-motion: reduce) {
+  .celulares li {
+    animation: none;
   }
 }
