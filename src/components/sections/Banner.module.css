@@ -3,7 +3,7 @@
   /* Misma proporción que el Figma (1728 x 716) para que la foto se vea completa
      sin recortar el letrero RAY VOLT, sea cual sea el alto de la pantalla. */
   width: 100%;
-  height: max(520px, calc(100vw * 716 / 1728));
+  height: max(520px, calc(100cqi * 716 / 1728));
   overflow: hidden;
   background: #bd68f7;
   box-shadow: var(--rv-sombra);

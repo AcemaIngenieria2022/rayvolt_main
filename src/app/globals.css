@@ -40,6 +40,30 @@ a {
   color: inherit;
 }
 
+/* Las medidas responsivas (cqi) se calculan sobre el ancho de main. */
+main {
+  container-type: inline-size;
+}
+
+/*
+  Escala general del sitio. El Figma está diseñado a 1728 px de ancho, así que en
+  portátiles y monitores comunes todo se veía grande. En escritorio se reduce el
+  diseño completo en proporción al ancho de la pantalla. En celular (<= 900 px) no
+  aplica. Para ajustar el tamaño general, cambia estos valores.
+*/
+@media (min-width: 901px) and (max-width: 1199px) {
+  html { zoom: 0.6; }
+}
+@media (min-width: 1200px) and (max-width: 1439px) {
+  html { zoom: 0.7; }
+}
+@media (min-width: 1440px) and (max-width: 1799px) {
+  html { zoom: 0.8; }
+}
+@media (min-width: 1800px) {
+  html { zoom: 0.9; }
+}
+
 .contenedor {
   width: 100%;
   max-width: var(--rv-ancho);
