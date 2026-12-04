@@ -1,7 +1,8 @@
 .banner {
   position: relative;
-  height: 716px;
-  max-height: calc(100vh - var(--rv-alto-barra) + 40px);
+  /* Misma proporción que el Figma (1728 x 716) para que la foto se vea completa
+     sin recortar el letrero RAY VOLT, sea cual sea el alto de la pantalla. */
+  aspect-ratio: 1728 / 716;
   min-height: 520px;
   overflow: hidden;
   background: #bb66f6;
@@ -146,8 +147,8 @@
 
 @media (max-width: 900px) {
   .banner {
+    aspect-ratio: auto;
     height: 620px;
-    max-height: none;
   }
 
   .imagen {
