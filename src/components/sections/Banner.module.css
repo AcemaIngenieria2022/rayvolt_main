@@ -5,7 +5,7 @@
   width: 100%;
   height: max(520px, calc(100vw * 716 / 1728));
   overflow: hidden;
-  background: #bb66f6;
+  background: #bd68f7;
   box-shadow: var(--rv-sombra);
   z-index: 2;
 }
