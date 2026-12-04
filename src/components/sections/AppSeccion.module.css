@@ -1,6 +1,6 @@
 .app {
   position: relative;
-  padding: 85px 0 190px;
+  padding: calc(85px * var(--e)) 0 calc(190px * var(--e));
   background: var(--rv-morado-oscuro);
   box-shadow: var(--rv-sombra);
   overflow: hidden;
@@ -8,33 +8,33 @@
 
 .rayo {
   position: absolute;
-  top: 40px;
-  width: 229px;
+  top: calc(40px * var(--e));
+  width: calc(229px * var(--e));
   pointer-events: none;
 }
 
 .rayoDer {
-  right: -4px;
+  right: calc(-4px * var(--e));
 }
 
 .rayoIzq {
-  left: -4px;
+  left: calc(-4px * var(--e));
   transform: scaleX(-1);
 }
 
 .titulo {
-  max-width: 1260px;
+  max-width: calc(1260px * var(--e));
   margin: 0 auto;
   text-align: center;
-  font-size: clamp(30px, 3.8cqi, 64px);
+  font-size: calc(64px * var(--e));
   line-height: 1.05;
   font-weight: 800;
   text-transform: uppercase;
 }
 
 .linea {
-  width: min(1018px, 80%);
-  height: 18px;
+  width: min(calc(1018px * var(--e)), 80%);
+  height: calc(18px * var(--e));
   margin: 0 auto;
   background: var(--rv-degradado);
 }
@@ -45,13 +45,13 @@
   justify-content: center;
   align-items: flex-start;
   gap: 0;
-  margin-top: 50px;
-  padding: 0 16px;
+  margin-top: calc(50px * var(--e));
+  padding: 0 calc(16px * var(--e));
 }
 
 .celulares li {
-  flex: 0 1 341px;
-  margin: 0 -24px;
+  flex: 0 1 calc(341px * var(--e));
+  margin: 0 calc(-24px * var(--e));
   /* Capa propia en la GPU: la imagen y su sombra se pintan una sola vez
      y solo se desplazan, así el movimiento no tiembla. */
   will-change: transform;
@@ -62,7 +62,7 @@
 .celulares img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 calc(18px * var(--e)) calc(24px * var(--e)) rgba(0, 0, 0, 0.35));
 }
 
 /*
@@ -76,24 +76,28 @@
 }
 
 .bajo {
-  padding-top: 83px;
+  padding-top: calc(83px * var(--e));
   z-index: 1;
   animation: subir 12s ease-in-out infinite;
 }
 
 @keyframes bajar {
   0%, 12% { transform: translate3d(0, 0, 0); }
-  37%, 62% { transform: translate3d(0, 80px, 0); }
+  37%, 62% { transform: translate3d(0, calc(80px * var(--e)), 0); }
   87%, 100% { transform: translate3d(0, 0, 0); }
 }
 
 @keyframes subir {
   0%, 12% { transform: translate3d(0, 0, 0); }
-  37%, 62% { transform: translate3d(0, -83px, 0); }
+  37%, 62% { transform: translate3d(0, calc(-83px * var(--e)), 0); }
   87%, 100% { transform: translate3d(0, 0, 0); }
 }
 
 @media (max-width: 900px) {
+  .titulo {
+    font-size: clamp(26px, 7.5vw, 40px);
+  }
+
   .app {
     padding: 64px 0 72px;
   }

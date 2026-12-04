@@ -1,55 +1,55 @@
 .contacto {
   background: var(--rv-morado-oscuro);
-  padding: 165px 0 50px;
+  padding: calc(165px * var(--e)) 0 calc(50px * var(--e));
 }
 
 .grilla {
-  max-width: 1560px;
+  max-width: min(1560px, calc(1560 / 1728 * var(--ancho-ref)));
   display: grid;
-  grid-template-columns: minmax(0, 720px) minmax(0, 696px);
+  grid-template-columns: minmax(0, calc(720px * var(--e))) minmax(0, calc(696px * var(--e)));
   justify-content: space-between;
-  gap: 40px 60px;
-  padding-left: 108px;
-  padding-right: 168px;
+  gap: calc(40px * var(--e)) calc(60px * var(--e));
+  padding-left: calc(108px * var(--e));
+  padding-right: calc(168px * var(--e));
 }
 
 .texto {
-  max-width: 700px;
-  margin-top: 36px;
-  padding-left: 37px;
-  font-size: 22px;
-  line-height: 25px;
+  max-width: calc(700px * var(--e));
+  margin-top: calc(36px * var(--e));
+  padding-left: calc(37px * var(--e));
+  font-size: calc(22px * var(--e));
+  line-height: calc(25px * var(--e));
 }
 
 .texto + .texto {
-  margin-top: 22px;
+  margin-top: calc(22px * var(--e));
 }
 
 .formulario {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: calc(16px * var(--e));
 }
 
 .fila {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: calc(20px * var(--e));
 }
 
 .campo {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: calc(8px * var(--e));
 }
 
 .etiqueta {
-  font-size: 22px;
-  line-height: 25px;
+  font-size: calc(22px * var(--e));
+  line-height: calc(25px * var(--e));
 }
 
 .etiqueta small {
-  font-size: 14px;
+  font-size: calc(14px * var(--e));
   font-weight: 200;
 }
 
@@ -61,18 +61,18 @@
   background: var(--rv-morado-medio);
   color: #fff;
   font: inherit;
-  font-size: 18px;
-  padding: 6px 14px;
+  font-size: calc(18px * var(--e));
+  padding: calc(6px * var(--e)) calc(14px * var(--e));
   outline: none;
   transition: border-color 0.2s ease;
 }
 
 .campo input {
-  height: 38px;
+  height: calc(38px * var(--e));
 }
 
 .campo textarea {
-  min-height: 151px;
+  min-height: calc(151px * var(--e));
   resize: vertical;
 }
 
@@ -86,27 +86,27 @@
 }
 
 .error {
-  font-size: 14px;
+  font-size: calc(14px * var(--e));
   color: #ffb3c4;
 }
 
 .acciones {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: calc(24px * var(--e));
   flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: calc(4px * var(--e));
 }
 
 .aviso {
-  max-width: 420px;
-  font-size: 16px;
+  max-width: calc(420px * var(--e));
+  font-size: calc(16px * var(--e));
   color: var(--rv-menta);
 }
 
 .trampa {
   position: absolute;
-  left: -9999px;
+  left: calc(-9999px * var(--e));
   width: 1px;
   height: 1px;
   opacity: 0;
@@ -118,8 +118,8 @@
 
 @media (max-width: 1300px) {
   .grilla {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: calc(24px * var(--e));
+    padding-right: calc(24px * var(--e));
   }
 }
 

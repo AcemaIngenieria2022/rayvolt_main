@@ -4,22 +4,22 @@
   z-index: 50;
   height: var(--rv-alto-barra);
   background: var(--rv-morado-oscuro);
-  box-shadow: 0 8px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 calc(8px * var(--e)) calc(10px * var(--e)) rgba(0, 0, 0, 0.25);
 }
 
 .interior {
   height: 100%;
-  max-width: 1050px;
+  max-width: min(1050px, calc(1050 / 1728 * var(--ancho-ref)));
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 calc(24px * var(--e));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: calc(32px * var(--e));
 }
 
 .logo img {
-  width: 156px;
+  width: calc(156px * var(--e));
   height: auto;
 }
 
@@ -27,11 +27,11 @@
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: calc(40px * var(--e));
 }
 
 .menu a {
-  font-size: 20px;
+  font-size: calc(20px * var(--e));
   font-weight: 700;
   text-decoration: none;
   color: #fff;
@@ -47,7 +47,7 @@
   display: inline-block;
   background: var(--rv-morado);
   border-radius: 10px;
-  padding: 8px 24px;
+  padding: calc(8px * var(--e)) calc(24px * var(--e));
 }
 
 .menu a.login:hover {
@@ -57,8 +57,8 @@
 
 .hamburguesa {
   display: none;
-  width: 44px;
-  height: 44px;
+  width: calc(44px * var(--e));
+  height: calc(44px * var(--e));
   background: transparent;
   border: none;
   cursor: pointer;
@@ -72,9 +72,9 @@
 .lineasAbiertas::before,
 .lineasAbiertas::after {
   position: absolute;
-  left: 8px;
-  width: 28px;
-  height: 3px;
+  left: calc(8px * var(--e));
+  width: calc(28px * var(--e));
+  height: calc(3px * var(--e));
   border-radius: 2px;
   background: #fff;
   transition: transform 0.25s ease, background 0.25s ease;
@@ -90,13 +90,13 @@
 .lineas::before,
 .lineasAbiertas::before {
   left: 0;
-  top: -9px;
+  top: calc(-9px * var(--e));
 }
 
 .lineas::after,
 .lineasAbiertas::after {
   left: 0;
-  top: 9px;
+  top: calc(9px * var(--e));
 }
 
 .lineasAbiertas {
@@ -104,19 +104,19 @@
 }
 
 .lineasAbiertas::before {
-  transform: translateY(9px) rotate(45deg);
+  transform: translateY(calc(9px * var(--e))) rotate(45deg);
 }
 
 .lineasAbiertas::after {
-  transform: translateY(-9px) rotate(-45deg);
+  transform: translateY(calc(-9px * var(--e))) rotate(-45deg);
 }
 
 @media (max-width: 1100px) {
   .menu ul {
-    gap: 28px;
+    gap: calc(28px * var(--e));
   }
   .menu a {
-    font-size: 18px;
+    font-size: calc(18px * var(--e));
   }
 }
 

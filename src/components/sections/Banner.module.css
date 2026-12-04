@@ -3,7 +3,7 @@
   /* Misma proporción que el Figma (1728 x 716) para que la foto se vea completa
      sin recortar el letrero RAY VOLT, sea cual sea el alto de la pantalla. */
   width: 100%;
-  height: max(520px, calc(100cqi * 716 / 1728));
+  height: max(calc(520px * var(--e)), calc(100cqi * 716 / 1728));
   overflow: hidden;
   background: #bd68f7;
   box-shadow: var(--rv-sombra);
@@ -35,9 +35,9 @@
 .contenido {
   position: relative;
   height: 100%;
-  max-width: 1050px;
+  max-width: min(1050px, calc(1050 / 1728 * var(--ancho-ref)));
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 calc(24px * var(--e));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -45,18 +45,18 @@
 }
 
 .titulo {
-  max-width: 340px;
-  font-size: 48px;
-  line-height: 50px;
+  max-width: calc(340px * var(--e));
+  font-size: calc(48px * var(--e));
+  line-height: calc(50px * var(--e));
   font-weight: 800;
   text-transform: uppercase;
 }
 
 .texto {
-  max-width: 334px;
-  margin: 8px 0 28px;
-  font-size: 20px;
-  line-height: 25px;
+  max-width: calc(334px * var(--e));
+  margin: calc(8px * var(--e)) 0 calc(28px * var(--e));
+  font-size: calc(20px * var(--e));
+  line-height: calc(25px * var(--e));
   font-weight: 500;
 }
 
@@ -72,7 +72,7 @@
 @keyframes entrar {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(calc(16px * var(--e)));
   }
   to {
     opacity: 1;
@@ -84,8 +84,8 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
+  width: calc(48px * var(--e));
+  height: calc(48px * var(--e));
   display: grid;
   place-items: center;
   background: transparent;
@@ -95,8 +95,8 @@
 }
 
 .flecha svg {
-  width: 34px;
-  height: 34px;
+  width: calc(34px * var(--e));
+  height: calc(34px * var(--e));
   fill: none;
   stroke: #fff;
   stroke-width: 2.5;
@@ -106,34 +106,34 @@
 }
 
 .izquierda {
-  left: 40px;
+  left: calc(40px * var(--e));
 }
 
 .derecha {
-  right: 40px;
+  right: calc(40px * var(--e));
 }
 
 .izquierda:hover svg {
-  transform: translateX(-4px);
+  transform: translateX(calc(-4px * var(--e)));
 }
 
 .derecha:hover svg {
-  transform: translateX(4px);
+  transform: translateX(calc(4px * var(--e)));
 }
 
 .puntos {
   position: absolute;
   left: 50%;
-  bottom: 28px;
+  bottom: calc(28px * var(--e));
   transform: translateX(-50%);
   display: flex;
-  gap: 9px;
+  gap: calc(9px * var(--e));
   z-index: 3;
 }
 
 .punto {
-  width: 14px;
-  height: 14px;
+  width: calc(14px * var(--e));
+  height: calc(14px * var(--e));
   border-radius: 50%;
   border: 1.5px solid #fff;
   background: transparent;

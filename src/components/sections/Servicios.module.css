@@ -1,6 +1,6 @@
 .servicios {
   position: relative;
-  padding: 135px 0 120px;
+  padding: calc(135px * var(--e)) 0 calc(120px * var(--e));
   background: var(--rv-morado-oscuro);
   box-shadow: var(--rv-sombra);
   overflow: hidden;
@@ -9,9 +9,9 @@
 
 .marcaAgua {
   position: absolute;
-  left: -74px;
-  top: -112px;
-  width: 773px;
+  left: calc(-74px * var(--e));
+  top: calc(-112px * var(--e));
+  width: calc(773px * var(--e));
   max-width: none;
   pointer-events: none;
 }
@@ -20,7 +20,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 60px 80px;
+  gap: calc(60px * var(--e)) calc(80px * var(--e));
 }
 
 .tarjeta {
@@ -32,7 +32,7 @@
 
 .foto {
   width: 100%;
-  max-width: 358px;
+  max-width: calc(358px * var(--e));
   aspect-ratio: 358 / 309;
   background: var(--rv-morado-foto);
   overflow: hidden;
@@ -47,30 +47,30 @@
 }
 
 .fotoPendiente {
-  font-size: 14px;
+  font-size: calc(14px * var(--e));
   font-weight: 300;
   color: rgba(255, 255, 255, 0.35);
 }
 
 .cinta {
-  margin-top: 22px;
-  min-width: 278px;
+  margin-top: calc(22px * var(--e));
+  min-width: calc(278px * var(--e));
 }
 
 .texto {
-  max-width: 324px;
-  margin: 12px 0 14px;
-  font-size: 24px;
-  line-height: 25px;
+  max-width: calc(324px * var(--e));
+  margin: calc(12px * var(--e)) 0 calc(14px * var(--e));
+  font-size: calc(24px * var(--e));
+  line-height: calc(25px * var(--e));
   font-weight: 500;
 }
 
 @media (max-width: 1100px) {
   .grilla {
-    gap: 60px 32px;
+    gap: calc(60px * var(--e)) calc(32px * var(--e));
   }
   .texto {
-    font-size: 20px;
+    font-size: calc(20px * var(--e));
   }
   .cinta {
     min-width: 0;

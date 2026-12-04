@@ -2,8 +2,8 @@
   position: relative;
   background: var(--rv-morado-medio);
   box-shadow: var(--rv-sombra);
-  padding: 75px 0 60px;
-  margin-top: 60px;
+  padding: calc(75px * var(--e)) 0 calc(60px * var(--e));
+  margin-top: calc(60px * var(--e));
   overflow: visible;
   z-index: 1;
 }
@@ -11,28 +11,28 @@
 .estrellaIzq {
   position: absolute;
   left: 0;
-  top: -125px;
-  width: 156px;
+  top: calc(-125px * var(--e));
+  width: calc(156px * var(--e));
   pointer-events: none;
 }
 
 .estrellaDer {
   position: absolute;
   right: 0;
-  bottom: -213px;
-  width: 221px;
+  bottom: calc(-213px * var(--e));
+  width: calc(221px * var(--e));
   pointer-events: none;
   z-index: 2;
 }
 
 .grilla {
   position: relative;
-  max-width: 1600px;
+  max-width: min(1600px, calc(1600 / 1728 * var(--ancho-ref)));
   display: grid;
-  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, calc(520px * var(--e))) minmax(0, 1fr);
   align-items: center;
-  gap: 24px;
-  padding-left: 100px;
+  gap: calc(24px * var(--e));
+  padding-left: calc(100px * var(--e));
 }
 
 .izquierda {
@@ -41,56 +41,56 @@
 }
 
 .logo {
-  width: 221px;
+  width: calc(221px * var(--e));
   height: auto;
 }
 
 .presentes {
   display: grid;
-  grid-template-columns: 230px 5px 227px;
-  gap: 24px;
+  grid-template-columns: calc(230px * var(--e)) calc(5px * var(--e)) calc(227px * var(--e));
+  gap: calc(24px * var(--e));
   align-items: start;
-  margin: 50px 0 26px;
+  margin: calc(50px * var(--e)) 0 calc(26px * var(--e));
 }
 
 .subtitulo {
-  font-size: 30px;
+  font-size: calc(30px * var(--e));
   font-weight: 500;
-  line-height: 42px;
+  line-height: calc(42px * var(--e));
 }
 
 .texto {
-  font-size: 24px;
-  line-height: 25px;
+  font-size: calc(24px * var(--e));
+  line-height: calc(25px * var(--e));
   font-weight: 400;
 }
 
 .textoDer {
-  padding-top: 6px;
+  padding-top: calc(6px * var(--e));
 }
 
 .separador {
-  width: 5px;
-  height: 142px;
-  margin-top: 10px;
+  width: calc(5px * var(--e));
+  height: calc(142px * var(--e));
+  margin-top: calc(10px * var(--e));
   background: linear-gradient(180deg, #bd68f7 0%, #5ae0bd 100%);
 }
 
 .cintaSeParte {
-  margin-left: -14px;
+  margin-left: calc(-14px * var(--e));
 }
 
 .textoLigero {
-  max-width: 463px;
-  margin: 12px 0 0;
-  font-size: 20px;
-  line-height: 22px;
+  max-width: calc(463px * var(--e));
+  margin: calc(12px * var(--e)) 0 0;
+  font-size: calc(20px * var(--e));
+  line-height: calc(22px * var(--e));
   font-weight: 300;
 }
 
 .botones {
   display: flex;
-  gap: 48px;
+  gap: calc(48px * var(--e));
   margin-top: 0;
   flex-wrap: wrap;
 }
@@ -102,29 +102,29 @@
 .cintaExpansion {
   position: absolute;
   right: 0;
-  top: 150px;
+  top: calc(150px * var(--e));
   z-index: 1;
-  min-width: 458px;
+  min-width: calc(458px * var(--e));
   text-align: right;
 }
 
 .mapa {
   width: 100%;
-  max-width: 1011px;
+  max-width: calc(1011px * var(--e));
   height: auto;
   margin-left: auto;
 }
 
 @media (max-width: 1300px) {
   .grilla {
-    padding-left: 24px;
+    padding-left: calc(24px * var(--e));
   }
   .presentes {
-    grid-template-columns: 1fr 5px 1fr;
+    grid-template-columns: 1fr calc(5px * var(--e)) 1fr;
   }
   .cintaExpansion {
     min-width: 0;
-    top: 40px;
+    top: calc(40px * var(--e));
   }
 }
 

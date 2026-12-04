@@ -1,36 +1,36 @@
 .footer {
   background: var(--rv-morado-oscuro);
-  padding: 60px 0 80px;
+  padding: calc(60px * var(--e)) 0 calc(80px * var(--e));
 }
 
 .interior {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 40px;
+  gap: calc(40px * var(--e));
   flex-wrap: wrap;
 }
 
 .logo {
-  width: 221px;
+  width: calc(221px * var(--e));
   height: auto;
 }
 
 .datos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(220px, 300px));
-  gap: 40px 100px;
-  margin-right: 40px;
+  grid-template-columns: repeat(2, minmax(calc(220px * var(--e)), calc(300px * var(--e))));
+  gap: calc(40px * var(--e)) calc(100px * var(--e));
+  margin-right: calc(40px * var(--e));
 }
 
 .etiqueta {
-  font-size: 22px;
+  font-size: calc(22px * var(--e));
   font-weight: 600;
-  line-height: 32px;
+  line-height: calc(32px * var(--e));
 }
 
 .datos a {
-  font-size: 22px;
+  font-size: calc(22px * var(--e));
   font-weight: 300;
   text-decoration: none;
   overflow-wrap: anywhere;
