@@ -94,3 +94,10 @@ export const empresa = {
   telefono: "(+57) 301 456 0975",
   telefonoHref: "tel:+573014560975",
 };
+
+// Interruptores del sitio.
+// mostrarLogin: true muestra el botón "Login" en el menú y habilita la página /login
+// (pantalla de crear cuenta del Figma, solo visual por ahora). false la oculta.
+export const funciones = {
+  mostrarLogin: false,
+};
